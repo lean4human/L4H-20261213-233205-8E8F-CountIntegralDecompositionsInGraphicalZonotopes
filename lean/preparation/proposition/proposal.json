@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G=(V,E)$ be a finite simple graph. Its graphical zonotope $Z_G\\subseteq\\mathbb R^V$ is the Minkowski sum $\\sum_{\\{u,v\\}\\in E}[e_u,e_v]$, where $e_v$ is the standard unit vector at $v$. The empty sum is the singleton containing the zero vector.",
+      "id": "graphical-zonotope",
+      "lean_fragment": "private noncomputable def jiangZhouUnit (v : V) : V → ℝ :=\n  fun w => if v = w then 1 else 0\n\nprivate noncomputable def jiangZhouEdgeSegment : Sym2 V → Set (V → ℝ) :=\n  Sym2.lift ⟨fun v w => segment ℝ (jiangZhouUnit v) (jiangZhouUnit w),\n    fun v w => segment_symm ℝ (jiangZhouUnit v) (jiangZhouUnit w)⟩\n\nprivate noncomputable def jiangZhouZonotope (G : SimpleGraph V) : Set (V → ℝ) :=\n  letI : Fintype G.edgeSet := Fintype.ofFinite _\n  ∑ e : G.edgeSet, jiangZhouEdgeSegment e.val",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $k\\ge 1$ be an integer and $x\\in k Z_G\\cap\\mathbb Z^V$, with $k Z_G=\\{ky:y\\in Z_G\\}$. The coordinates of $x$ are nonnegative because every endpoint segment has nonnegative coordinates.",
+      "id": "positive-dilate-and-integral-point",
+      "lean_fragment": "  ∀ (V : Type u) [Fintype V] [DecidableEq V] (G : SimpleGraph V) (k : ℕ) (x : V → ℤ),\n    0 < k → jiangZhouLatticeEmbed x ∈ (k : ℝ) • jiangZhouZonotope G →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "compute the number of decompositions $x=x_1+\\cdots+x_k$ with every $x_i\\in Z_G\\cap\\mathbb Z^V$. Let $C_{\\mathrm{ord}}(G,k,x)$ count ordered $k$-tuples",
+      "id": "ordered-decomposition-fiber",
+      "lean_fragment": "private def jiangZhouOrderedDecompositions (G : SimpleGraph V) (k : ℕ) (x : V → ℤ) :=\n  {a : Fin k → V → ℤ //\n    (∀ i, jiangZhouLatticeEmbed (a i) ∈ jiangZhouZonotope G) ∧ (∑ i, a i) = x}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$C_{\\mathrm{multi}}(G,k,x)$ count size-$k$ multisets with that sum. Repetition of a lattice point is permitted in both counts.",
+      "id": "unordered-decomposition-fiber",
+      "lean_fragment": "private abbrev jiangZhouLatticePoint (G : SimpleGraph V) :=\n  {a : V → ℤ // jiangZhouLatticeEmbed a ∈ jiangZhouZonotope G}\n\nprivate def jiangZhouUnorderedDecompositions (G : SimpleGraph V) (k : ℕ) (x : V → ℤ) :=\n  {a : Sym (jiangZhouLatticePoint G) k //\n    ((a : Multiset (jiangZhouLatticePoint G)).map Subtype.val).sum = x}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Over the natural numbers, set $Q_G(z)=\\prod_{\\{u,v\\}\\in E}(z_u+z_v)$, let $A=\\operatorname{supp}(Q_G)$ be its set of exponent vectors with nonzero coefficient",
+      "id": "edge-polynomial-support",
+      "lean_fragment": "private noncomputable def jiangZhouGraphPolynomial (G : SimpleGraph V) : MvPolynomial V ℕ :=\n  letI : Fintype G.edgeSet := Fintype.ofFinite _\n  ∏ e : G.edgeSet, ∑ v ∈ e.val.toFinset, MvPolynomial.X v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and set $P_A(z)=\\sum_{a\\in A}z^a$. Here $z^a=\\prod_{v\\in V} z_v^{a_v}$ and $t$ is a separate variable.",
+      "id": "indicator-polynomial",
+      "lean_fragment": "private noncomputable def jiangZhouIndicatorPolynomial {W : Type u}\n    (A : Finset (W →₀ ℕ)) : MvPolynomial W ℕ :=\n  ∑ a ∈ A, MvPolynomial.monomial a 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "C_{\\mathrm{ord}}(G,k,x)=[z^x]P_A(z)^k,",
+      "id": "ordered-coefficient",
+      "lean_fragment": "    let A := (jiangZhouGraphPolynomial G).support\n    Nat.card (jiangZhouOrderedDecompositions G k x) =\n        (jiangZhouIndicatorPolynomial A ^ k).coeff (jiangZhouLatticeExponent x) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "C_{\\mathrm{multi}}(G,k,x)=[t^k z^x]\\prod_{a\\in A}\\left(\\sum_{j=0}^k t^j z^{ja}\\right).",
+      "id": "unordered-coefficient",
+      "lean_fragment": "      Nat.card (jiangZhouUnorderedDecompositions G k x) =\n        (jiangZhouUnorderedPolynomial A k).coeff ((jiangZhouLatticeExponent x).optionElim k)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3781e4303ccde4664ab478b534a13adef8649e35",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target gives the exact count at each admissible point in two conventions. The first formula counts ordered tuples, and the second counts multisets of the specified size.",
+      "credit": "Xinru Jiang and Yangbiao Zhou posed the question and established the integer decomposition property in their first preprint version. Trureturing later formalized both exact counting formulas.",
+      "motivation": "The integer decomposition property guarantees that a lattice point in a positive dilation splits into lattice points of the original graphical zonotope. Jiang and Zhou ask how many such splittings a prescribed point has.",
+      "statement": "For a graph $G$, positive integer $k$, and lattice point $x$ as specified below, compute the number of decompositions $x=x_1+\\cdots+x_k$ with every $x_i\\in Z_G\\cap\\mathbb Z^V$. Let $C_{\\mathrm{ord}}(G,k,x)$ count ordered $k$-tuples and $C_{\\mathrm{multi}}(G,k,x)$ count size-$k$ multisets with that sum. Repetition of a lattice point is permitted in both counts.\n\nOver the natural numbers, set $Q_G(z)=\\prod_{\\{u,v\\}\\in E}(z_u+z_v)$, let $A=\\operatorname{supp}(Q_G)$ be its set of exponent vectors with nonzero coefficient, and set $P_A(z)=\\sum_{a\\in A}z^a$. Here $z^a=\\prod_{v\\in V} z_v^{a_v}$ and $t$ is a separate variable. Verify the two coefficient formulas below, where the brackets extract the coefficient of the indicated monomial.\n\n$$\nC_{\\mathrm{ord}}(G,k,x)=[z^x]P_A(z)^k,\n\\qquad\nC_{\\mathrm{multi}}(G,k,x)=[t^k z^x]\\prod_{a\\in A}\\left(\\sum_{j=0}^k t^j z^{ja}\\right).\n$$",
+      "title": "Counting integral decompositions in graphical zonotopes"
+    },
+    "zh": {
+      "contribution": "冻结命题对每个符合假设的整点给出两种分解数。第一条公式计入加数顺序，第二条公式按指定大小的多重集计数。两种计数均允许重复加数。",
+      "credit": "Xinru Jiang 与 Yangbiao Zhou 在预印本第一版提出计数问题并证明整数分解性质。Trureturing 随后形式化了有序元组和无序多重集的两条精确计数公式。",
+      "motivation": "整数分解性质保证正整数倍图带形多面体中的整点可以分解为原多面体中的整点之和。蒋、周在此基础上询问指定整点有多少种分解。",
+      "statement": "对下述图 $G$、正整数 $k$ 和整点 $x$，求满足 $x=x_1+\\cdots+x_k$ 且每个 $x_i\\in Z_G\\cap\\mathbb Z^V$ 的分解数。记 $C_{\\mathrm{ord}}(G,k,x)$ 为和等于 $x$ 的有序 $k$ 元组数，记 $C_{\\mathrm{multi}}(G,k,x)$ 为和等于 $x$、大小为 $k$ 的无序多重集数。两种计数都允许同一整点重复出现。\n\n在自然数系数上令 $Q_G(z)=\\prod_{\\{u,v\\}\\in E}(z_u+z_v)$，令 $A=\\operatorname{supp}(Q_G)$ 为其中系数非零的指数向量集合，并令 $P_A(z)=\\sum_{a\\in A}z^a$。这里 $z^a=\\prod_{v\\in V} z_v^{a_v}$，$t$ 是另一个变量。证明下列两个系数公式，其中方括号表示提取所示单项式的系数。\n\n$$\nC_{\\mathrm{ord}}(G,k,x)=[z^x]P_A(z)^k,\n\\qquad\nC_{\\mathrm{multi}}(G,k,x)=[t^k z^x]\\prod_{a\\in A}\\left(\\sum_{j=0}^k t^j z^{ja}\\right).\n$$",
+      "title": "图带形多面体整点的整数分解计数"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-233205-8E8F-CountIntegralDecompositionsInGraphicalZonotopes",
+  "review_scope": {
+    "boundary_cases": "The empty edge sum is the singleton containing zero and the empty edge product is one. An edgeless graph therefore has a single decomposition of either kind at zero for each positive dilation. For dilation one each admissible point has one decomposition. The later fixed theorem also allows dilation zero.",
+    "correspondence": {
+      "conclusion": "Two explicitly computable natural coefficients are equated with the corresponding cardinalities. The first counts ordered tuples and the second counts unordered multisets of the prescribed size.",
+      "correspondence": "The natural vertex exponents encode the coordinates of a lattice point. An extra variable records the number of summands for the multiset count. The proof at the fixed Trureturing declaration verifies both identities for every point in the stated domain.",
+      "definitions": "The target uses the Minkowski sum of closed edge segments between standard unit vectors. Ordered decompositions are indexed tuples, and unordered decompositions are fixed-size multisets. The edge polynomial support indexes distinct zonotope lattice points.",
+      "hypotheses": "Every finite simple graph and every positive integer dilation are admitted, and the prescribed vector has integral coordinates and belongs to that dilate after the coordinate embedding. Repeated summands are allowed.",
+      "reviewer": "site-review-_nxM2UsGoftpd-AipyN_9SVICNuPwYvOSpKzavpWti8",
+      "scope": "The simple-graph setting follows the integer decomposition theorem invoked by Problem Two. The authors leave the counting convention implicit, so the frozen target answers both readings in a single proposition. The later coefficient formulas are credited to Trureturing.",
+      "source_statement": "Jiang and Zhou ask in Section Four, Problem Two, how to calculate the number of integral decompositions of a prescribed lattice point in a positive dilate. Their definition on printed page Twelve supplies the quantifier order and restricts all summands to the original polytope."
+    },
+    "dependencies": "The source definition is on printed page Two. The quantifiers and summand set follow the integer decomposition property on page Twelve and Theorem One point Three. The fixed Trureturing proof identifies the edge support with lattice points and provides both coefficient identities.",
+    "domains": "Vertex labels range over finite types, edges over the edge set of a simple graph, and points over integer coordinates embedded in real coordinates. Polynomial coefficients and exponents are natural numbers. Vertex and size variables are disjoint in the multiset polynomial.",
+    "nonvacuity": "A graph with one edge from a vertex to a distinct vertex admits either endpoint vector in its zonotope. Repeating a single endpoint provides a lattice point in every positive dilate and a decomposition of that point. The paper proves existence for the full domain.",
+    "preparer": "site-publication-3781e4303ccde4664ab478b534a13adef8649e35",
+    "reviewer": "site-review-_nxM2UsGoftpd-AipyN_9SVICNuPwYvOSpKzavpWti8",
+    "source_sha256": "4ddbd3f1424d7ee8b3b12b229c10c808b553bcedacaf3144e6dc94f14ca6484c",
+    "target_digest": "06b0e749c28c36d5de0eae706f4bd88f9a734ae4a01108b86abe21d2304714bf"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Xinru Jiang",
+      "Yangbiao Zhou"
+    ],
+    "locator": "Section 4, Problem 2, The enumeration of integral decomposition, printed pages 21–22.",
+    "path": "README.md",
+    "prior_credit": "Xinru Jiang and Yangbiao Zhou posed the enumeration question and established the integer decomposition property in Theorem 1.3. Trureturing proved the coefficient formulas for both ordered tuples and unordered multisets at every prescribed lattice point.",
+    "revision": "3781e4303ccde4664ab478b534a13adef8649e35",
+    "sha256": "4ddbd3f1424d7ee8b3b12b229c10c808b553bcedacaf3144e6dc94f14ca6484c"
+  },
+  "source_digest": "4ddbd3f1424d7ee8b3b12b229c10c808b553bcedacaf3144e6dc94f14ca6484c",
+  "sources": {
+    "README.md": {
+      "sha256": "4ddbd3f1424d7ee8b3b12b229c10c808b553bcedacaf3144e6dc94f14ca6484c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators Pointwise\n\nuniverse u\n\nvariable {V : Type u} [Fintype V] [DecidableEq V]\n\nprivate noncomputable def jiangZhouUnit (v : V) : V → ℝ :=\n  fun w => if v = w then 1 else 0\n\nprivate noncomputable def jiangZhouEdgeSegment : Sym2 V → Set (V → ℝ) :=\n  Sym2.lift ⟨fun v w => segment ℝ (jiangZhouUnit v) (jiangZhouUnit w),\n    fun v w => segment_symm ℝ (jiangZhouUnit v) (jiangZhouUnit w)⟩\n\nprivate noncomputable def jiangZhouZonotope (G : SimpleGraph V) : Set (V → ℝ) :=\n  letI : Fintype G.edgeSet := Fintype.ofFinite _\n  ∑ e : G.edgeSet, jiangZhouEdgeSegment e.val\n\nprivate def jiangZhouLatticeEmbed (x : V → ℤ) : V → ℝ :=\n  fun v => x v\n\nprivate noncomputable def jiangZhouLatticeExponent (x : V → ℤ) : V →₀ ℕ :=\n  Finsupp.equivFunOnFinite.symm fun v => (x v).toNat\n\nprivate def jiangZhouOrderedDecompositions (G : SimpleGraph V) (k : ℕ) (x : V → ℤ) :=\n  {a : Fin k → V → ℤ //\n    (∀ i, jiangZhouLatticeEmbed (a i) ∈ jiangZhouZonotope G) ∧ (∑ i, a i) = x}\n\nprivate abbrev jiangZhouLatticePoint (G : SimpleGraph V) :=\n  {a : V → ℤ // jiangZhouLatticeEmbed a ∈ jiangZhouZonotope G}\n\nprivate def jiangZhouUnorderedDecompositions (G : SimpleGraph V) (k : ℕ) (x : V → ℤ) :=\n  {a : Sym (jiangZhouLatticePoint G) k //\n    ((a : Multiset (jiangZhouLatticePoint G)).map Subtype.val).sum = x}\n\nprivate noncomputable def jiangZhouGraphPolynomial (G : SimpleGraph V) : MvPolynomial V ℕ :=\n  letI : Fintype G.edgeSet := Fintype.ofFinite _\n  ∏ e : G.edgeSet, ∑ v ∈ e.val.toFinset, MvPolynomial.X v\n\nprivate noncomputable def jiangZhouIndicatorPolynomial {W : Type u}\n    (A : Finset (W →₀ ℕ)) : MvPolynomial W ℕ :=\n  ∑ a ∈ A, MvPolynomial.monomial a 1\n\nprivate noncomputable def jiangZhouUnorderedPolynomial {W : Type u}\n    (A : Finset (W →₀ ℕ)) (k : ℕ) : MvPolynomial (Option W) ℕ :=\n  ∏ a ∈ A, ∑ j : Fin (k + 1), MvPolynomial.monomial (a.optionElim 1) (1 : ℕ) ^ j.val\n\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type u) [Fintype V] [DecidableEq V] (G : SimpleGraph V) (k : ℕ) (x : V → ℤ),\n    0 < k → jiangZhouLatticeEmbed x ∈ (k : ℝ) • jiangZhouZonotope G →\n    let A := (jiangZhouGraphPolynomial G).support\n    Nat.card (jiangZhouOrderedDecompositions G k x) =\n        (jiangZhouIndicatorPolynomial A ^ k).coeff (jiangZhouLatticeExponent x) ∧\n      Nat.card (jiangZhouUnorderedDecompositions G k x) =\n        (jiangZhouUnorderedPolynomial A k).coeff ((jiangZhouLatticeExponent x).optionElim k)\n",
+    "state": "preparing",
+    "target_digest": "06b0e749c28c36d5de0eae706f4bd88f9a734ae4a01108b86abe21d2304714bf"
+  },
+  "target_id": "proposition"
+}
