@@ -9,5 +9,34 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-233205-8E8F-CountIntegralDecompositionsInGraphicalZonotopes",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "06b0e749c28c36d5de0eae706f4bd88f9a734ae4a01108b86abe21d2304714bf",
+      "source": {
+        "revision": "3781e4303ccde4664ab478b534a13adef8649e35",
+        "path": "README.md",
+        "sha256": "4ddbd3f1424d7ee8b3b12b229c10c808b553bcedacaf3144e6dc94f14ca6484c",
+        "authors": [
+          "Xinru Jiang",
+          "Yangbiao Zhou"
+        ],
+        "locator": "Section 4, Problem 2, The enumeration of integral decomposition, printed pages 21–22.",
+        "prior_credit": "Xinru Jiang and Yangbiao Zhou posed the enumeration question and established the integer decomposition property in Theorem 1.3. Trureturing proved the coefficient formulas for both ordered tuples and unordered multisets at every prescribed lattice point."
+      },
+      "reading": {
+        "en": {
+          "statement": "For a graph $G$, positive integer $k$, and lattice point $x$ as specified below, compute the number of decompositions $x=x_1+\\cdots+x_k$ with every $x_i\\in Z_G\\cap\\mathbb Z^V$. Let $C_{\\mathrm{ord}}(G,k,x)$ count ordered $k$-tuples and $C_{\\mathrm{multi}}(G,k,x)$ count size-$k$ multisets with that sum. Repetition of a lattice point is permitted in both counts.\n\nOver the natural numbers, set $Q_G(z)=\\prod_{\\{u,v\\}\\in E}(z_u+z_v)$, let $A=\\operatorname{supp}(Q_G)$ be its set of exponent vectors with nonzero coefficient, and set $P_A(z)=\\sum_{a\\in A}z^a$. Here $z^a=\\prod_{v\\in V} z_v^{a_v}$ and $t$ is a separate variable. Verify the two coefficient formulas below, where the brackets extract the coefficient of the indicated monomial.\n\n$$\nC_{\\mathrm{ord}}(G,k,x)=[z^x]P_A(z)^k,\n\\qquad\nC_{\\mathrm{multi}}(G,k,x)=[t^k z^x]\\prod_{a\\in A}\\left(\\sum_{j=0}^k t^j z^{ja}\\right).\n$$",
+          "title": "Counting integral decompositions in graphical zonotopes",
+          "value": "The coefficient formulas give the decomposition count at a prescribed point and make explicit how the answer depends on whether order is counted."
+        },
+        "zh": {
+          "statement": "对下述图 $G$、正整数 $k$ 和整点 $x$，求满足 $x=x_1+\\cdots+x_k$ 且每个 $x_i\\in Z_G\\cap\\mathbb Z^V$ 的分解数。记 $C_{\\mathrm{ord}}(G,k,x)$ 为和等于 $x$ 的有序 $k$ 元组数，记 $C_{\\mathrm{multi}}(G,k,x)$ 为和等于 $x$、大小为 $k$ 的无序多重集数。两种计数都允许同一整点重复出现。\n\n在自然数系数上令 $Q_G(z)=\\prod_{\\{u,v\\}\\in E}(z_u+z_v)$，令 $A=\\operatorname{supp}(Q_G)$ 为其中系数非零的指数向量集合，并令 $P_A(z)=\\sum_{a\\in A}z^a$。这里 $z^a=\\prod_{v\\in V} z_v^{a_v}$，$t$ 是另一个变量。证明下列两个系数公式，其中方括号表示提取所示单项式的系数。\n\n$$\nC_{\\mathrm{ord}}(G,k,x)=[z^x]P_A(z)^k,\n\\qquad\nC_{\\mathrm{multi}}(G,k,x)=[t^k z^x]\\prod_{a\\in A}\\left(\\sum_{j=0}^k t^j z^{ja}\\right).\n$$",
+          "title": "图带形多面体整点的整数分解计数",
+          "value": "系数公式给出指定整点的分解数，并明确区分计入顺序与忽略顺序时的结果。"
+        }
+      }
+    }
+  }
 }
