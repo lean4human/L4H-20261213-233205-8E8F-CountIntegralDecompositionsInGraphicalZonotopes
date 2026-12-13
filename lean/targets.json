@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "06b0e749c28c36d5de0eae706f4bd88f9a734ae4a01108b86abe21d2304714bf",
-      "source": {
-        "revision": "3781e4303ccde4664ab478b534a13adef8649e35",
-        "path": "README.md",
-        "sha256": "4ddbd3f1424d7ee8b3b12b229c10c808b553bcedacaf3144e6dc94f14ca6484c",
-        "authors": [
-          "Xinru Jiang",
-          "Yangbiao Zhou"
-        ],
-        "locator": "Section 4, Problem 2, The enumeration of integral decomposition, printed pages 21–22.",
-        "prior_credit": "Xinru Jiang and Yangbiao Zhou posed the enumeration question and established the integer decomposition property in Theorem 1.3. Trureturing proved the coefficient formulas for both ordered tuples and unordered multisets at every prescribed lattice point."
-      },
       "reading": {
         "en": {
           "statement": "For a graph $G$, positive integer $k$, and lattice point $x$ as specified below, compute the number of decompositions $x=x_1+\\cdots+x_k$ with every $x_i\\in Z_G\\cap\\mathbb Z^V$. Let $C_{\\mathrm{ord}}(G,k,x)$ count ordered $k$-tuples and $C_{\\mathrm{multi}}(G,k,x)$ count size-$k$ multisets with that sum. Repetition of a lattice point is permitted in both counts.\n\nOver the natural numbers, set $Q_G(z)=\\prod_{\\{u,v\\}\\in E}(z_u+z_v)$, let $A=\\operatorname{supp}(Q_G)$ be its set of exponent vectors with nonzero coefficient, and set $P_A(z)=\\sum_{a\\in A}z^a$. Here $z^a=\\prod_{v\\in V} z_v^{a_v}$ and $t$ is a separate variable. Verify the two coefficient formulas below, where the brackets extract the coefficient of the indicated monomial.\n\n$$\nC_{\\mathrm{ord}}(G,k,x)=[z^x]P_A(z)^k,\n\\qquad\nC_{\\mathrm{multi}}(G,k,x)=[t^k z^x]\\prod_{a\\in A}\\left(\\sum_{j=0}^k t^j z^{ja}\\right).\n$$",
@@ -36,7 +23,44 @@
           "title": "图带形多面体整点的整数分解计数",
           "value": "系数公式给出指定整点的分解数，并明确区分计入顺序与忽略顺序时的结果。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The empty edge sum is the singleton containing zero and the empty edge product is one. An edgeless graph therefore has a single decomposition of either kind at zero for each positive dilation. For dilation one each admissible point has one decomposition. The later fixed theorem also allows dilation zero.",
+        "correspondence": {
+          "conclusion": "Two explicitly computable natural coefficients are equated with the corresponding cardinalities. The first counts ordered tuples and the second counts unordered multisets of the prescribed size.",
+          "correspondence": "The natural vertex exponents encode the coordinates of a lattice point. An extra variable records the number of summands for the multiset count. The proof at the fixed Trureturing declaration verifies both identities for every point in the stated domain.",
+          "definitions": "The target uses the Minkowski sum of closed edge segments between standard unit vectors. Ordered decompositions are indexed tuples, and unordered decompositions are fixed-size multisets. The edge polynomial support indexes distinct zonotope lattice points.",
+          "hypotheses": "Every finite simple graph and every positive integer dilation are admitted, and the prescribed vector has integral coordinates and belongs to that dilate after the coordinate embedding. Repeated summands are allowed.",
+          "reviewer": "site-review-_nxM2UsGoftpd-AipyN_9SVICNuPwYvOSpKzavpWti8",
+          "scope": "The simple-graph setting follows the integer decomposition theorem invoked by Problem Two. The authors leave the counting convention implicit, so the frozen target answers both readings in a single proposition. The later coefficient formulas are credited to Trureturing.",
+          "source_statement": "Jiang and Zhou ask in Section Four, Problem Two, how to calculate the number of integral decompositions of a prescribed lattice point in a positive dilate. Their definition on printed page Twelve supplies the quantifier order and restricts all summands to the original polytope."
+        },
+        "dependencies": "The source definition is on printed page Two. The quantifiers and summand set follow the integer decomposition property on page Twelve and Theorem One point Three. The fixed Trureturing proof identifies the edge support with lattice points and provides both coefficient identities.",
+        "domains": "Vertex labels range over finite types, edges over the edge set of a simple graph, and points over integer coordinates embedded in real coordinates. Polynomial coefficients and exponents are natural numbers. Vertex and size variables are disjoint in the multiset polynomial.",
+        "evidence": {
+          "audit_sha256": "8b2d018ba5d209ff994d21944788d433285738fe28932d2cb0c687d901f75795",
+          "owner_pull_request": 1,
+          "proposal_sha256": "48622a6986d3b3837189423c7f44e2012812d5cb3a8a9e41601b9a8a530a9eb6"
+        },
+        "nonvacuity": "A graph with one edge from a vertex to a distinct vertex admits either endpoint vector in its zonotope. Repeating a single endpoint provides a lattice point in every positive dilate and a decomposition of that point. The paper proves existence for the full domain.",
+        "preparer": "site-publication-3781e4303ccde4664ab478b534a13adef8649e35",
+        "reviewer": "site-review-_nxM2UsGoftpd-AipyN_9SVICNuPwYvOSpKzavpWti8",
+        "source_sha256": "4ddbd3f1424d7ee8b3b12b229c10c808b553bcedacaf3144e6dc94f14ca6484c",
+        "target_digest": "06b0e749c28c36d5de0eae706f4bd88f9a734ae4a01108b86abe21d2304714bf"
+      },
+      "source": {
+        "authors": [
+          "Xinru Jiang",
+          "Yangbiao Zhou"
+        ],
+        "locator": "Section 4, Problem 2, The enumeration of integral decomposition, printed pages 21–22.",
+        "path": "README.md",
+        "prior_credit": "Xinru Jiang and Yangbiao Zhou posed the enumeration question and established the integer decomposition property in Theorem 1.3. Trureturing proved the coefficient formulas for both ordered tuples and unordered multisets at every prescribed lattice point.",
+        "revision": "3781e4303ccde4664ab478b534a13adef8649e35",
+        "sha256": "4ddbd3f1424d7ee8b3b12b229c10c808b553bcedacaf3144e6dc94f14ca6484c"
+      },
+      "state": "ready",
+      "target_digest": "06b0e749c28c36d5de0eae706f4bd88f9a734ae4a01108b86abe21d2304714bf"
     }
   }
 }
