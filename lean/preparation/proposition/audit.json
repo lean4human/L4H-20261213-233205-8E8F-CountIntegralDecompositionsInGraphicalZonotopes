@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "When the edge index type is empty, its set sum is the singleton containing zero. Isolated vertices have zero in every endpoint and hence in every point of the sum.",
+      "clause": "graphical-zonotope",
+      "conclusion": "The constructed real set is the graphical zonotope used to restrict both the prescribed point and the summands of each count.",
+      "definitions": "The delta function is the standard unit vector. Segment symmetry makes the endpoint segment well defined for an unordered pair, and pointwise addition of sets gives the Minkowski sum.",
+      "dependencies": "The paper defines the edge endpoint Minkowski sum and the empty-graph convention on printed page Two. The fixed Lean file uses the same segment and sum at lines 169 through 179.",
+      "hypotheses": "Finite vertex enumeration yields a finite edge set, and decidable vertex equality gives the delta coordinates. Simple graphs have distinct endpoints and at most one edge for each unordered pair.",
+      "nonvacuity": "Each edge segment contains either of its standard unit endpoints, and choosing an endpoint for every edge gives an integral point of the sum.",
+      "quantifiers": "The target ranges over every finite vertex type and every simple graph on it. The edge sum ranges over every unordered edge exactly once.",
+      "scope_and_credit": "Jiang and Zhou provide the geometric definition. Theorem One point Three fixes the simple-graph context used by their enumeration question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Size one is included and gives the original set. Size zero is outside the frozen positive-size question and is covered by the broader upstream theorem.",
+      "clause": "positive-dilate-and-integral-point",
+      "conclusion": "Both coefficient equalities are asserted at the very same prescribed point, with its whole vector used as the monomial exponent.",
+      "definitions": "An integer-valued function on vertices gives the lattice embedding by coordinatewise cast. Pointwise scalar multiplication by the positive real cast of the size gives the displayed dilation.",
+      "dependencies": "The integer decomposition definition on printed page Twelve makes the positivity and point quantifiers explicit. The fixed upstream nonnegativity lemma starts at line 320.",
+      "hypotheses": "The target requires a positive natural number and membership of the embedded integer vector in the dilation. Coordinates are nonnegative by membership, so coordinate conversion to natural exponents preserves their values.",
+      "nonvacuity": "For a graph consisting of one edge, a scaled endpoint is a lattice point of the dilation for every positive size. An edgeless graph admits the zero point.",
+      "quantifiers": "For every graph and every positive integer size, every prescribed integral point in the real dilation is considered. The point is fixed before either decomposition fiber is counted.",
+      "scope_and_credit": "The domain follows the definition invoked by the original authors in Problem Two. The fixed later proof specializes to that domain immediately.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At size one the sole entry must be the target point. At an edgeless graph the zero vector is the only possible entry at every position.",
+      "clause": "ordered-decomposition-fiber",
+      "conclusion": "The first cardinality counts all and only ordered tuples of integral summands with the prescribed sum, including tuples with repeated entries.",
+      "definitions": "The subtype contains indexed tuples of integer vectors satisfying all membership tests and one prescribed vector equality. The indices distinguish different orders of unequal entries.",
+      "dependencies": "The vector equality and summand set come from Problem Two and the definition of the integer decomposition property. The upstream ordered subtype is at lines 409 through 411.",
+      "hypotheses": "Each summand belongs to the unscaled zonotope and is integral by its type. The target point satisfies the positive-dilate hypothesis from the main statement.",
+      "nonvacuity": "With two positions, a single edge and the sum of its endpoints, both possible orders of those two lattice points belong to this fiber.",
+      "quantifiers": "An ordered candidate is a function on all size-many positions, and the graph zonotope membership condition holds at every position individually.",
+      "scope_and_credit": "Problem Two asks for the solution count of a vector equation with indexed terms. The ordered convention is explicit in the frozen reading and included in the later Trureturing result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For size one there is a single multiset at any admissible point. Repeated selections of the sole zero point of an edgeless graph form one multiset.",
+      "clause": "unordered-decomposition-fiber",
+      "conclusion": "The second cardinality counts each multiset with the correct sum once. Repetitions are retained as multiplicities and the ordering is forgotten.",
+      "definitions": "The symmetric power represents size-constrained multisets of the lattice-point subtype. Mapping the entries to integer vectors and summing retains all occurrences.",
+      "dependencies": "The source supplies the summand set and vector equality. Upstream lines 53 through 54 and 454 through 460 define the same weighted multiset fiber.",
+      "hypotheses": "Every entry lies in the unscaled zonotope by its subtype. The multiset has the prescribed total size, and the sum must equal the prescribed target.",
+      "nonvacuity": "The sum of both endpoint vectors of a one-edge graph is in the twice-dilated zonotope and gives the multiset containing both endpoints.",
+      "quantifiers": "For each fixed graph, positive size and admissible point, this fiber ranges over every multiset of the specified size from the original zonotope lattice points.",
+      "scope_and_credit": "The original question leaves the permutation convention unspecified. This fiber records the unordered reading of that question, and Trureturing proves its formula.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty edge product is the constant one with zero exponent in its support. An isolated vertex occurs in no factor and has exponent zero throughout the support.",
+      "clause": "edge-polynomial-support",
+      "conclusion": "Support records each attainable exponent once even when several endpoint choices yield it. The fixed support and lattice lemmas identify precisely the original zonotope lattice points.",
+      "definitions": "The edge product is a multivariate polynomial over the natural numbers. Its support is the finite set of exponent vectors whose coefficients are positive.",
+      "dependencies": "The frozen main statement takes the support at Target line 52. The fixed proof establishes support as the endpoint image at line 237 and the lattice correspondence at line 248.",
+      "hypotheses": "Simplicity gives two distinct endpoints for each edge and the natural coefficients prevent cancellation across endpoint selections.",
+      "nonvacuity": "The two variables in the single factor of a graph with one edge give two distinct support vectors. Selecting one endpoint on each edge always gives a supported exponent.",
+      "quantifiers": "The product has one factor per edge, the inner sum one variable per endpoint, and the target takes the support for the graph currently quantified.",
+      "scope_and_credit": "The geometric edge set comes from the paper. The support construction and its role in exact enumeration belong to the later Trureturing solution.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For an edgeless graph the only support index is zero, so the indicator polynomial is the unit constant. An isolated vertex contributes power zero.",
+      "clause": "indicator-polynomial",
+      "conclusion": "The indicator polynomial assigns one choice to each possible summand. Its coefficients discard the multiplicities with which the edge product realizes a point.",
+      "definitions": "The finite-support exponent stores the vertex powers in the displayed monomial. The coefficient one encodes a single choice of the corresponding lattice point.",
+      "dependencies": "The upstream indicator is at lines 35 through 37, and the truncated multiset polynomial at lines 109 through 113 places the separate size variable at the empty option.",
+      "hypotheses": "The finite support comes from the natural-coefficient edge polynomial. Its lattice-point correspondence ensures that each exponent represents one eligible summand.",
+      "nonvacuity": "Either endpoint of a single edge contributes a monomial with coefficient one. Thus the indicator polynomial already distinguishes multiple summands on a nontrivial graph.",
+      "quantifiers": "The indicator sum ranges once over each support exponent, and a monomial uses the coordinate exponent assigned to every vertex of the finite vertex type.",
+      "scope_and_credit": "The indicator supplies the enumeration requested in the paper. Normalization and the extra size variable are features of the fixed Trureturing solution.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For size one, an eligible point gives coefficient one in the indicator. In the edgeless case the power is one and the prescribed exponent is zero.",
+      "clause": "ordered-coefficient",
+      "conclusion": "The natural cardinality of the ordered fiber equals a specified coefficient of the indicator power. Multiplication records all choices of one summand per position with the correct total.",
+      "definitions": "The coefficient is extracted at the natural coordinate exponent of the target. There is one indicator factor per ordered position and each possible choice carries coefficient one.",
+      "dependencies": "The fixed result at lines 493 through 496 proves this conjunct. It uses the earlier support and ordered-fiber declarations and the coordinate nonnegativity of the prescribed point.",
+      "hypotheses": "Membership in the dilation makes the target exponent meaningful in natural coordinates. The support-to-lattice identification provides exactly the allowable summands in each factor.",
+      "nonvacuity": "For the sum of the two endpoints of a single edge at size two, the mixed monomial in the indicator square has coefficient two, agreeing with the two ordered decompositions.",
+      "quantifiers": "The equality is the first conjunct for every permitted finite simple graph, positive dilation, and prescribed integral vector in the dilation.",
+      "scope_and_credit": "Jiang and Zhou ask for the decomposition count. Trureturing proves the explicit positive identity for the ordered convention, including the frozen domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero multiplicity contributes the unit factor term and the upper endpoint allows all entries to coincide. For an edgeless graph the coefficient of the size monomial is one.",
+      "clause": "unordered-coefficient",
+      "conclusion": "Extracting the declared mixed coefficient imposes both the size and the coordinate sum. The natural coefficient is the cardinality of the multiset fiber.",
+      "definitions": "The empty option indexes the size variable and populated options index vertex variables. Raising the base monomial to a multiplicity gives that multiplicity as the size exponent and scales every vertex exponent.",
+      "dependencies": "Target lines 45 through 47 define the truncated factors. The fixed result closes the multiset identity at lines 497 through 504 using its multiset counting theorem.",
+      "hypotheses": "The support represents distinct eligible summands, and multiplicities are nonnegative. A multiset of the prescribed size cannot have an individual multiplicity larger than that size.",
+      "nonvacuity": "At size two on the single-edge example, the mixed coefficient receives one contribution, by taking a single copy of each of the two distinct endpoint vectors.",
+      "quantifiers": "The equality is the second conjunct for the same graph, positive dilation and integral point. Within each support factor the multiplicity runs from zero through the size.",
+      "scope_and_credit": "This is the later Trureturing formula for the unordered reading of Jiang and Zhou’s question. Its placement in the same conjunction preserves both readings.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "48622a6986d3b3837189423c7f44e2012812d5cb3a8a9e41601b9a8a530a9eb6",
+  "repository": "lean4human/L4H-20261213-233205-8E8F-CountIntegralDecompositionsInGraphicalZonotopes",
+  "reviewer_operation": "site-review-_nxM2UsGoftpd-AipyN_9SVICNuPwYvOSpKzavpWti8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Problem Two in Section Four asks how to calculate the number of integral decompositions at an arbitrary admissible point. Printed page Two defines the graphical zonotope, printed page Twelve specifies the quantifiers and summand set, and Theorem One point Three supplies existence for the simple-graph setting. The frozen target gives an explicit coefficient for each of the two order conventions. It quantifies over all admissible graphs, sizes and points, allows repetition, and identifies every summand with a distinct support vector. The Ehrhart theorem in the original paper counts lattice points of the dilate as a whole. The fixed later Trureturing declaration provides both pointwise counts.",
+  "source_digest": "4ddbd3f1424d7ee8b3b12b229c10c808b553bcedacaf3144e6dc94f14ca6484c",
+  "target_id": "proposition"
+}
